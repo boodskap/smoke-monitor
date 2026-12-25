@@ -8,7 +8,7 @@ A box for the ceiling that beeps when its optical sensor sees smoke, and reports
 > - **Never test it with real smoke or fire**, and that includes matches, incense, cigarettes and smoke spray. That belongs in a laboratory that is equipped for it. There is a [harmless check of the electronics](#checking-it-without-smoke) below.
 > - **Its alarm level is an estimate.** It can sound too late, or not at all.
 > - Have someone qualified check the design and the wiring before you use it.
-> - **Print all five parts from this version, and do not mix them with older ones.** The first case, lid, pack shell and pack cover were too weak in our simulation, and the pack could have fallen. In all files from before 25 December 2026, 17:50 UTC, the bar and the button also sit in other places.
+> - **Print all five parts from this version, and do not mix them with older ones.** The first case, lid, pack shell and pack cover were too weak in our simulation, and the pack could have fallen. In all files from before 25 December 2026, 17:30 UTC, the bar and the button also sit in other places.
 
 | Closed | Battery pack tipped out |
 |---|---|
