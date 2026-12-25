@@ -1,0 +1,42 @@
+{
+ "title": "Pull on the hood",
+ "format": "5.158",
+ "target": 2,
+ "body": "lid",
+ "inputs": [],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1w6i3c62166136261;axis=z;parts=1q0u4,1,1 3iv3f,1,0 3pyn6,1,0 bpv4o,1,0 gp3ep,1,1 i603r,1,0 jygfw,1,1 nk2mj,1,0 rvjac,1,0 yk7b0,1,1;1q0u4:contact=-41.4,41.4,-41.4,41.4 40.6,99.2,40.6,99.2 21.6,37,21.6,23.6;gp3ep:contact=-41.4,41.4,-0.5,12.5 40.6,99.2,40.6,51.3 21.6,37,23.6,29.6;jygfw:contact=-41.4,41.4,-28.6,28.6 40.6,99.2,69.8,95.2 21.6,37,21.6,33.6;yk7b0:contact=-41.4,41.4,21.3,30.8 40.6,99.2,47.3,56.7 21.6,37,21.6,27.6;1q0u4:material=PETG;#=o9n5k9",
+  "touches": "0=1;0:1q0u4=1;1=0",
+  "strength": "formed=",
+  "answer": "source=d1w6i3c62166136261;axis=z;solid=4079753735;strength=3213087509;up=[0,0,1];asked=559710714;seconds=22"
+ },
+ "partBox": [
+  [-41.4,40.6,21.6],
+  [41.4,99.2,37]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,1],
+ "loadDuration": 0,
+ "temperature": "40 °C",
+ "clamps": [
+  {
+   "name": "Lid screws",
+   "faces": [
+    "screws hole [0,0,1] from [-37.6,43,21.6] to [-34.8,45.8,22.5] 0t7z-lbb2-101-b5qk-soms-@p8lg",
+    "screws hole [0,0,1] from [-37.6,92.6,21.6] to [-34.8,95.4,22.5] 0t7z-bkrc-101-h4ab-lltd-@pldu",
+    "screws hole [0,0,1] from [34.8,43,21.6] to [37.6,45.8,22.5] 0t7z-em1k-101-lltd-h4ab-@qtuz",
+    "screws hole [0,0,1] from [34.8,92.6,21.6] to [37.6,95.4,22.5] 0t7z-seke-101-soms-b5qk-@nujd"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Hand",
+   "faces": [
+    "hood flat [0,0,1] from [-29.4,68.9,37] to [29.4,96.1,37] 0t7z-lpm3-97-@0s50"
+   ],
+   "force": [0,0,"50 N"]
+  }
+ ]
+}

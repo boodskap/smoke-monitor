@@ -9,7 +9,8 @@
   "radio": "xiao_radio",
   "buzzer": "black",
   "sensor": "dark",
-  "button": "red"
+  "button": "red",
+  "lock": "blue"
  },
  "cutaway": {
   "cut": [
@@ -51,7 +52,7 @@
   "labels": {
    "ceiling": [
     "Ceiling",
-    "two screws behind the pack"
+    "four screws"
    ],
    "case": [
     "Case",
@@ -65,10 +66,6 @@
     "Smoke sensor",
     "blue and infrared light"
    ],
-   "radio": [
-    "XIAO + LoRa radio",
-    "sends the alarm"
-   ],
    "buzzer": [
     "Buzzer",
     "beeps by itself"
@@ -80,15 +77,23 @@
    "pack": [
     "Battery pack",
     "snaps out to charge"
+   ],
+   "lock": [
+    "Turning bar",
+    "holds the pack"
    ]
   },
   "hide": [
-   "button"
+   "button",
+   "radio"
   ]
  },
  "exploded": {
   "rows": [
-   "button",
+   [
+    "button",
+    "lock"
+   ],
    "lid",
    [
     "sensor",
@@ -146,6 +151,10 @@
    "case": [
     "Ceiling case",
     "printed"
+   ],
+   "lock": [
+    "Turning bar",
+    "printed, holds the pack"
    ]
   }
  }

@@ -8,12 +8,13 @@ A box for the ceiling that beeps when its optical sensor sees smoke, and reports
 > - **Never test it with real smoke or fire**, and that includes matches, incense, cigarettes and smoke spray. That belongs in a laboratory that is equipped for it. There is a [harmless check of the electronics](#checking-it-without-smoke) below.
 > - **Its alarm level is an estimate.** It can sound too late, or not at all.
 > - Have someone qualified check the design and the wiring before you use it.
+> - **Do not use print files from before 25 December 2026, 17:00 UTC.** That case, lid, pack shell and pack cover were too weak in our simulation, and the pack could have fallen. Print all five parts from this version. You can tell the old set by its missing `pack_lock.stl`.
 
 | Closed | Battery pack tipped out |
 |---|---|
-| ![The closed monitor: a vented hood over the sensor, a red test button and the word SMOKE](docs/images/closed.png) | ![The battery pack tipped out of the case](docs/images/pack_out.png) |
+| ![The closed monitor: a vented hood over the sensor, a red test button and the word SMOKE](docs/images/closed.png) | ![The turning bar set aside and the battery pack tipped out of the case](docs/images/pack_out.png) |
 
-The case is 83 × 101 × 24 mm, and 37 mm at the hood. The pictures show it lying on its back. On the ceiling, the hood points down.
+The case is 85 × 101 × 24 mm, and 37 mm at the hood. A turning bar holds the battery pack in. The pictures show it lying on its back. On the ceiling, the hood points down.
 
 ## If it sounds
 
@@ -42,15 +43,15 @@ Behave as if there were a fire, also when you think that it is a false alarm:
 
 ## How it fits together
 
-![Cutaway of the smoke monitor under a ceiling: the sensor behind its vented hood, the buzzer and the radio in the middle, the battery pack at the other end](docs/images/cutaway.png)
+![Cutaway of the smoke monitor under a ceiling: the sensor behind its vented hood, the buzzer and the radio in the middle, the battery pack at the other end with a turning bar under it](docs/images/cutaway.png)
 
 ![Exploded view of the smoke monitor with every part named](docs/images/exploded.png)
 
-The pictures are drawn from the 3D model. Small details on the bought boards are simplified. The cutaway leaves out the test button, which would hide the radio.
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified. The cutaway leaves out the test button and the radio, so that the rest can be seen.
 
 ## Parts and cost
 
-About **₹9,800** before delivery, and three quarters of that is the sensor board. The prices that are not marked "est." were on shops' pages in December 2026. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
+About **₹9,900** before delivery, and three quarters of that is the sensor board. The prices that are not marked "est." were on shops' pages in December 2026. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
 
 | Part | About ₹ |
 |---|---|
@@ -61,9 +62,9 @@ About **₹9,800** before delivery, and three quarters of that is the sensor boa
 | LiPo cell 103450, 3.7 V 1800 mAh, with protection board ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 339 |
 | TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)) | 18 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
-| M2.5 × 8 mm screws: 3 pan head, 4 countersunk | 30 (est.) |
-| About 85 g of PETG or ASA filament | 95 (est.) |
-| Wire, heat-shrink tube, foam mounting tape, foam, fine steel mesh, epoxy, 2 ceiling screws with plugs | 150 (est.) |
+| Screws: 3 M2.5 × 8 mm pan head, 4 M2.5 × 8 mm countersunk, 1 M3 × 16 mm pan head | 35 (est.) |
+| About 95 g of PETG filament | 110 (est.) |
+| Wire, heat-shrink tube, foam mounting tape, foam, fine steel mesh, epoxy, 4 ceiling screws 4 × 40 mm with plugs that suit your ceiling. Heads at most 8 mm wide and 4 mm high | 180 (est.) |
 
 > [!NOTE]
 > **Check that the sensor board can be had before you buy the rest.** We could not confirm that an Indian shop has it in stock. Another board with the ADPD188BI can work too, if it brings out the sensor's I²C wires, powers its blue light and carries the maker's smoke chamber. It then needs its own place in the case and a new look at the alarm level. The usual MQ-2 gas sensors are no substitute. They need a heater, which would empty this battery in hours, and they react to gases rather than to smoke.
@@ -73,14 +74,33 @@ About **₹9,800** before delivery, and three quarters of that is the sensor boa
 > [!TIP]
 > Measure the sensor board, the spring contacts, the charger board and the battery cell before you print. Their sellers do not state every size. If yours differ, change `sensor_l`, `contact_l` and `contact_w` in [`case.part.txt`](hardware/source/case.part.txt) and `board_l` in [`pack.part.txt`](hardware/source/pack.part.txt). The sensor board was taken as 57.2 × 25.4 mm, with a chamber up to 20 mm across and 12 mm high in its middle. The pack is made for a cell of 50 × 34 × 10 mm and leaves about 2 mm above it, because these cells vary and swell a little with age. Do not press in a larger one.
 
-Use PETG or ASA, and not PLA. Print with 4 walls and 0.2 mm layers. Nothing needs supports, and the files already lie the right way up. The roof of the hood bridges 27 mm.
+Use PETG and 0.2 mm layers. Do not use PLA, which slowly gives way under a load. Nothing needs supports, and the files already lie the right way up. The roof of the hood bridges 26 mm. **The walls and the infill carry the weight, so do not print with less than this:**
 
-| File in [`hardware/stl`](hardware/stl) | Copies |
-|---|---|
-| `case.stl`, `lid.stl` | 1 each |
-| `pack_shell.stl`, `pack_cover.stl` | 1 each, or 2 each with a second pack |
+| File in [`hardware/stl`](hardware/stl) | Copies | Walls | Infill |
+|---|---|---|---|
+| `case.stl`, `lid.stl` | 1 each | 6 | 50 % |
+| `pack_shell.stl` | 1, or 2 with a second pack | 4 | 30 % |
+| `pack_cover.stl` | 1, or 2 with a second pack | 4 | 60 % |
+| `pack_lock.stl`, the turning bar | 1 | 4 | 60 % |
 
-[`smoke_monitor_plate.3mf`](hardware/smoke_monitor_plate.3mf) holds all four together, set to PETG, and [`smoke_monitor.step`](hardware/smoke_monitor.step) is for changing them in a CAD program. The pack is the same as in our other indoor sensors.
+[`smoke_monitor_plate.3mf`](hardware/smoke_monitor_plate.3mf) holds all five together. Check that your slicer shows the settings above, and [`smoke_monitor.step`](hardware/smoke_monitor.step) is for changing them in a CAD program. The pack has the size of the one in our other indoor sensors, but a stronger shell and cover. Use only packs from this repository here.
+
+### Will it hold?
+
+It hangs over people's heads, so we simulated the printed parts at 40 °C. The number says how many times the load the part would carry before it gives way. We aimed for at least 2.
+
+| Load | Weakest part | Times |
+|---|---|---|
+| 5 kg pull at the hood | lid / case | 2.3 / 3.9 |
+| 2 kg pull at the pack, bar closed | bar / case at the bar | 4.2 / 3.0 |
+| 2 kg pull at the pack, bar open | pack cover / pack tabs / case at the tabs | 2.6 / 2.4 / 2.1 |
+| Its own weight and more for ten years, bar closed | case / bar | 11 / 16 |
+| Pressing the catch to let the pack out | pack shell | 2.0 |
+| The pack's weight for ten years on the catch alone, bar open | pack shell | **1.7, too low** |
+
+**So always close the bar.** The catch only holds the pack while you turn it.
+
+These are computer estimates, not a test. They leave out the ceiling, its plugs and all the screws, a fall, and a hotter place than 40 °C. A poor print can be less than half as strong, so do the pull test below.
 
 ## Wiring
 
@@ -99,6 +119,16 @@ Also as a [PDF to print](docs/wiring_diagram.pdf).
 The buzzer and the button share one pin, because the radio leaves only three free. The program pulls the pin low to sound the buzzer, and a press does the same. So a press sounds the buzzer even if the program has stopped.
 
 The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
+
+### Cut the XIAO's D0 pin first
+
+The radio board has a 10 kΩ resistor from D0 to 3V3 and a small button from D0 to GND. We found both in Seeed's board files. The sensor's data wire uses D0, so a press of that button, or a damaged one, would stop the sensor from being read. Do this **before you join the two boards**:
+
+1. Hold the XIAO with its USB socket at the top, seen from above. D0 is the first pin on the left. Cut that pin flush with its black strip, so that it cannot reach into the radio board. If the pin strip is not soldered yet, pull that one pin out of it instead.
+2. Solder the wire for SDA to D0 on the XIAO itself.
+3. Join the boards. With no battery, no USB and nothing else on the D0 wire, measure between D0 and 3V3. **The meter must not show about 10 kΩ.** If it does, the pin still touches the radio board.
+
+If the data wire is ever held low or comes off, the monitor reports `sensor_fault` and chirps.
 
 ### Preparing the sensor board
 
@@ -143,7 +173,7 @@ Do this on the table. It tests the electronics, the program and the radio. It do
 3. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover, and charge the pack until its light shows that it is full.
 4. Stick in the radio, and the buzzer so that it lies under its slots. Keep the antenna flat along the outer wall, away from the battery.
 5. Lead the sensor board's four wires through the opening in the dividing wall. Tape the board's short ends onto the two ledges, with the chamber facing you. Then **close the opening in the wall with foam or glue**, so that air from inside the case does not push the smoke away.
-6. Stick fine steel mesh, with holes of about 1 mm, behind the hood's slots if you can. It keeps insects out. Fit the button into the lid and screw the lid on.
+6. Stick fine steel mesh, with holes of about 1 mm, behind the hood's slots if you can. It keeps insects out. Fit the button into the lid. Leave the lid off until the case is on the ceiling.
 
 ### Teaching it clean air
 
@@ -162,10 +192,18 @@ Smoke rises, so the ceiling is the place. Common advice for bought smoke alarms 
 - near the middle of the ceiling, at least 30 cm from walls and lamps;
 - not in the kitchen, the bathroom or the garage, and not close to a fan, an AC or a window.
 
-Two screws go through the back, behind the pack. Drive them in fully, so that their heads cannot press on the battery. Then put the pack's two tabs into the slots, and press the other end up until it clicks.
+Four screws hold the case: two behind the pack, and two beside the sensor board. Fit it in this order:
+
+1. Screw the case to the ceiling with all four screws, with the lid still off. Hold a card over the sensor's chamber to keep the dust out. Drive the screws in fully, so that their heads cannot press on the battery.
+2. Have someone hold the lid while you put it on, because the button's wires join it to the case. Fasten it with its four countersunk screws.
+3. Screw the bar onto the lid with the M3 × 16 screw, just tight enough that it still turns by hand but does not turn by itself.
+4. Turn the bar toward the word SMOKE. Put the pack's two tabs into the slots, and press the other end up until it clicks.
+5. **Turn the bar over the pack.**
 
 > [!WARNING]
-> - **Pull hard at the pack before you hang the case up, and again on the ceiling.** It weighs about 65 g. Its tabs and a printed catch hold it, which works in the 3D model but has not been tried with printed parts. Do not hang it over a bed or a cot, and print a new shell if the catch looks worn.
+> - **Pull before you trust it.** With the bar closed, pull down at the pack and at the hood with about 2 kg, first on the table and then on the ceiling. Nothing may crack, move or come loose. Look at the bar, the catch and the screws at every charge, and print a part again if it has a crack or white marks.
+> - Do not hang it over a bed or a cot. The hold has not been tried with printed parts.
+> - Use the plugs that are made for your ceiling. A false ceiling board needs its own kind.
 > - Use a steady ladder, switch off the ceiling fan first, and check that no cable runs where you drill.
 
 ## Setting it up
@@ -223,7 +261,7 @@ Slow changes by dust and age are followed, at most by half of the alarm level an
 
 By calculation, a full pack lasts **about a year**: roughly 3.7 mAh a day from about 1500 usable mAh. This is not measured. The largest unknown is what the sensor board's own converters use. With the board's power light left on, expect about two months.
 
-It chirps when the battery gets low. Charge it within a few days. To take the pack out, press the button at the pack's end toward the pack, and pull that end down. Hold it, because it comes free. Charge it with a USB cable, and put it back at once or swap in a second pack. Then press the test button.
+It chirps when the battery gets low. Charge it within a few days. To take the pack out, hold it with one hand and turn the bar toward the word SMOKE. Press the catch at the pack's end toward the pack, and pull that end down. It comes free, so keep hold of it. Charge it with a USB cable, and put it back at once or swap in a second pack. **Turn the bar over it again**, and press the test button.
 
 > [!WARNING]
 > - **No pack, no alarm.** It gives no sign of its own while the pack is out.
@@ -248,10 +286,10 @@ It is meant as a starting point that a company can take further. A smoke alarm i
 
 - **Test first, in a fire laboratory:** the response to smouldering and flaming test fires, time to alarm, and the airflow into this hood from every side. Then false alarms from steam, cooking and dust; heat, cold and damp; and drift over months.
 - **Set the alarm properly.** Read the calibration that the sensor's maker stores in each chip, correct for temperature, and compare the two colours. Analog Devices offers its own smoke algorithm for this sensor.
-- **Measure** the current, the battery's life, the loudness, the radio's range from a ceiling, and the pack's hold after hundreds of changes and a drop.
+- **Measure** the current, the battery's life, the loudness, the radio's range from a ceiling, and the hold of the pack, bar and ceiling screws after hundreds of changes, months of heat and a drop.
 - **Make it louder.** Alarms to EN 14604 are commonly specified at 85 dB(A) at 3 m. A small buzzer at 3.3 V will hardly reach that. It takes a piezo horn with its own driver.
 - **Make failure visible.** Add a light that blinks while it works, refuse to close without a pack, keep a small reserve so that it can chirp while the pack is out, and count down to a fixed end of life. Many bought alarms are replaced after ten years.
-- **Electronics and case:** one circuit board with the bare sensor chip, which should also remove much of the cost and of the standby current. A flame-retardant plastic such as UL 94 V-0, an insect screen, a pack that cannot fall, encryption on the home link, and alarms that set each other off.
+- **Electronics and case:** one circuit board with the bare sensor chip, which should also remove much of the cost and of the standby current. A flame-retardant plastic such as UL 94 V-0, an insect screen, a bar that cannot be left open, encryption on the home link, and alarms that set each other off.
 - **Look into:** EN 14604 (smoke alarm devices) and UL 217 for home smoke alarms. For India, ask BIS and a test laboratory what applies now: IS 11360 is about smoke detectors for fire alarm systems, and IS 2189 about installing such systems. Also WPC equipment type approval for the radio, BIS registration for the cell (IS 16046 Part 2), UN 38.3 for shipping the cells, and the rules for battery and electronic waste. Rules change, so ask for the current list.
 
 ## In this repository
@@ -260,7 +298,7 @@ It is meant as a starting point that a company can take further. A smoke alarm i
 |---|---|
 | [`firmware/smoke_monitor`](firmware/smoke_monitor) | The program. `smoke_monitor.ino`, `smoke_sensor.h` and `smoke_watch.h` are about smoke. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source` |
+| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model and its strength tests in `source` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
