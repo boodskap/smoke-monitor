@@ -1,0 +1,44 @@
+partdown 3
+part "Lid" {
+  use case = part("case.part")
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "ASA"
+  let room = case.room
+  let width = room + 2.6 mm
+  // Covers the electronics bay, level with the pack's face
+  sketch plan on xy(21.6 mm) { outline = rect(82.8 mm, width, center: [0, 40.6 mm + width / 2]) }
+  plate = extrude(plan, 2 mm)
+  far_corners = fillet(edges(plate.back, plate.left + plate.right), 5 mm)
+  soft = chamfer(edges(plate.top, plate.sides + far_corners), 0.6 mm)
+  screws = hole(plate.top, at: [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]], d: 2.8 mm, countersink_d: 5 mm)
+  // Raised, vented hood that hangs into the room, round the sensor's own smoke chamber
+  let sensor_y = case.sensor_y
+  sketch hood_plan on plate.top { hood = rect(62 mm, 30.4 mm, center: [0, sensor_y], corner: 9 mm) }
+  hood = extrude(hood_plan, 13.4 mm)
+  hood_edge = chamfer(edges(hood.top, hood.sides), 1.6 mm)
+  // Hollow, with a rim at both short ends that keeps the sensor board on its ledges
+  sketch hollow_plan on xy(35.2 mm) { hollow = rect(58.6 mm, 27 mm, center: [0, sensor_y], corner: 7.4 mm) }
+  hollow = cut(hollow_plan, depth: 11.6 mm)
+  sketch opening_plan on xy(23.6 mm) { opening = rect(case.sensor_l - 2.4 mm, 27 mm, center: [0, sensor_y], corner: 2 mm) }
+  opening = cut(opening_plan, depth: 4 mm)
+  // Smoke openings on all four sides
+  sketch side_vents_plan on xz(-sensor_y) { slots = repeat(rect(2.4 mm, 8.4 mm, corner: 1.1 mm), at: row(from: [-19.8 mm, 29.4 mm], to: [19.8 mm, 29.4 mm], count: 10)) }
+  side_vents = cut(side_vents_plan, depth: 40 mm, both: true)
+  sketch end_vents_plan on yz { slots = repeat(rect(2.4 mm, 8.4 mm, corner: 1.1 mm), at: row(from: [sensor_y - 4.4 mm, 29.4 mm], to: [sensor_y + 4.4 mm, 29.4 mm], count: 3)) }
+  end_vents = cut(end_vents_plan, depth: 68 mm, both: true)
+  // Slots that let the buzzer be heard
+  sketch sound_plan on plate.top { slots = repeat(rect(2 mm, 9 mm, corner: 0.9 mm), at: row(from: [-4 mm, 57.5 mm], to: [12 mm, 57.5 mm], count: 5)) }
+  sound_slots = cut(sound_plan)
+  // Hole for the test button, and its name
+  button_hole = hole(plate.top, at: [[26 mm, 52 mm]], d: 7.2 mm)
+  sketch words_plan on plate.top {
+    test = text("TEST", height: 4 mm, at: [26 mm, 60 mm], align: center)
+    smoke = text("SMOKE", height: 5 mm, at: [-20 mm, 52 mm], align: center)
+  }
+  words = cut(words_plan, depth: 0.6 mm)
+  frame button_seat = place(origin: [26 mm, 52 mm, 23.6 mm], z: [0, 0, 1])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.bottom, at: [0, 50 mm])
+}

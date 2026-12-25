@@ -1,0 +1,20 @@
+partdown 3
+part "Smoke sensor board" {
+  use case = part("case.part")
+  bought
+  designation "MIKROE-4299 Smoke 2 Click, ADPD188BI sensor with smoke chamber"
+  mass 12 g
+  color "#2c2f33"
+  // rough: board size from its maker's page. Chamber: under 20 mm across and 12 mm high, place on the board not known
+  sketch plan on xy { outline = rect(case.sensor_l, 25.4 mm) }
+  board = extrude(plan, 1.6 mm)
+  sketch chamber_plan on board.top { chamber = circle(d: 20 mm) }
+  chamber = extrude(chamber_plan, 12 mm)
+  // rough: the two rows of pins below the board
+  sketch pins_plan on xy {
+    a = rect(20.3 mm, 2.5 mm, center: [0, -11.4 mm])
+    b = rect(20.3 mm, 2.5 mm, center: [0, 11.4 mm])
+  }
+  pins = extrude(pins_plan, 9 mm, down: true)
+  frame foot = place(board.bottom, at: [0, 0])
+}
