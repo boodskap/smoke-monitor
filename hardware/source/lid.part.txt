@@ -30,18 +30,18 @@ part "Lid" {
   sketch end_vents_plan on yz { slots = repeat(rect(2.4 mm, 8.4 mm, corner: 1.1 mm), at: row(from: [sensor_y - 4.4 mm, 29.4 mm], to: [sensor_y + 4.4 mm, 29.4 mm], count: 3)) }
   end_vents = cut(end_vents_plan, depth: 68 mm, both: true)
   // Slots that let the buzzer be heard
-  sketch sound_plan on plate.top { slots = repeat(rect(2 mm, 9 mm, corner: 0.9 mm), at: row(from: [-4 mm, 57.5 mm], to: [12 mm, 57.5 mm], count: 5)) }
+  sketch sound_plan on plate.top { slots = repeat(rect(2 mm, 9 mm, corner: 0.9 mm), at: row(from: [-3 mm, 57.5 mm], to: [17 mm, 57.5 mm], count: 6)) }
   sound_slots = cut(sound_plan)
   // Hole for the test button, and its name
-  button_hole = hole(plate.top, at: [[26 mm, 52 mm]], d: 7.2 mm)
+  button_hole = hole(plate.top, at: [[25 mm, 46.5 mm]], d: 7.2 mm)
   sketch words_plan on plate.top {
-    test = text("TEST", height: 4 mm, at: [26 mm, 60 mm], align: center)
+    test = text("TEST", height: 4 mm, at: [27 mm, 55.5 mm], align: center)
     smoke = text("SMOKE", height: 5 mm, at: [-20 mm, 52 mm], align: center)
   }
   words = cut(words_plan, depth: 0.6 mm)
   // The screw of the pack's lock goes through here into the case
-  lock_hole = hole(plate.top, at: [[6 mm, 45.8 mm]], d: 3.3 mm)
-  frame button_seat = place(origin: [26 mm, 52 mm, 23.6 mm], z: [0, 0, 1])
+  lock_hole = hole(plate.top, at: [[case.lock_x, 45.8 mm]], d: 3.3 mm)
+  frame button_seat = place(origin: [25 mm, 46.5 mm, 23.6 mm], z: [0, 0, 1])
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame print_bed = place(plate.bottom, at: [0, 50 mm])
 }

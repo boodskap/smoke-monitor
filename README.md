@@ -8,7 +8,7 @@ A box for the ceiling that beeps when its optical sensor sees smoke, and reports
 > - **Never test it with real smoke or fire**, and that includes matches, incense, cigarettes and smoke spray. That belongs in a laboratory that is equipped for it. There is a [harmless check of the electronics](#checking-it-without-smoke) below.
 > - **Its alarm level is an estimate.** It can sound too late, or not at all.
 > - Have someone qualified check the design and the wiring before you use it.
-> - **Do not use print files from before 25 December 2026, 17:00 UTC.** That case, lid, pack shell and pack cover were too weak in our simulation, and the pack could have fallen. Print all five parts from this version. You can tell the old set by its missing `pack_lock.stl`.
+> - **Print all five parts from this version, and do not mix them with older ones.** The first case, lid, pack shell and pack cover were too weak in our simulation, and the pack could have fallen. In all files from before 25 December 2026, 17:50 UTC, the bar and the button also sit in other places.
 
 | Closed | Battery pack tipped out |
 |---|---|
@@ -47,7 +47,7 @@ Behave as if there were a fire, also when you think that it is a false alarm:
 
 ![Exploded view of the smoke monitor with every part named](docs/images/exploded.png)
 
-The pictures are drawn from the 3D model. Small details on the bought boards are simplified. The cutaway leaves out the test button and the radio, so that the rest can be seen.
+The pictures are drawn from the 3D model and show the hand-wired version. Small details on the bought boards are simplified. The cutaway leaves out the test button and the radio, so that the rest can be seen.
 
 ## Parts and cost
 
@@ -83,7 +83,7 @@ Use PETG and 0.2 mm layers. Do not use PLA, which slowly gives way under a load.
 | `pack_cover.stl` | 1, or 2 with a second pack | 4 | 60 % |
 | `pack_lock.stl`, the turning bar | 1 | 4 | 60 % |
 
-[`smoke_monitor_plate.3mf`](hardware/smoke_monitor_plate.3mf) holds all five together. Check that your slicer shows the settings above, and [`smoke_monitor.step`](hardware/smoke_monitor.step) is for changing them in a CAD program. The pack has the size of the one in our other indoor sensors, but a stronger shell and cover. Use only packs from this repository here.
+[`smoke_monitor_plate.3mf`](hardware/smoke_monitor_plate.3mf) holds all five together. Check that your slicer shows the settings above, and [`smoke_monitor.step`](hardware/smoke_monitor.step) is for changing them in a CAD program. The pack is the final one of our other indoor sensors. Do not use a pack shell or cover that was printed from older files.
 
 ### Will it hold?
 
@@ -91,12 +91,12 @@ It hangs over people's heads, so we simulated the printed parts at 40 °C. The n
 
 | Load | Weakest part | Times |
 |---|---|---|
-| 5 kg pull at the hood | lid / case | 2.3 / 3.9 |
-| 2 kg pull at the pack, bar closed | bar / case at the bar | 4.2 / 3.0 |
-| 2 kg pull at the pack, bar open | pack cover / pack tabs / case at the tabs | 2.6 / 2.4 / 2.1 |
-| Its own weight and more for ten years, bar closed | case / bar | 11 / 16 |
-| Pressing the catch to let the pack out | pack shell | 2.0 |
-| The pack's weight for ten years on the catch alone, bar open | pack shell | **1.7, too low** |
+| 5 kg pull at the hood | lid / case | 2.3 / 4.0 |
+| 2 kg pull at the pack, bar closed | bar / case at the bar | 4.2 / 3.4 |
+| 2 kg pull at the pack, bar open | catch (rough result) / pack cover / pack tabs / case at the tabs | 2.3 / 2.6 / 2.4 / 2.1 |
+| Its own weight and more for ten years, bar closed | case / bar | 12 / 16 |
+| Pressing the catch to let the pack out | pack shell | 3.0 |
+| 100 g for ten years on the catch alone, bar open and without the cover's help | pack shell | **1.0, too low** |
 
 **So always close the bar.** The catch only holds the pack while you turn it.
 
@@ -140,6 +140,47 @@ Compare each step with the maker's page and schematic, because we have not had t
 4. Take off its power light, or the resistor beside it. We guess that the light uses about 1 mA. That alone would shorten the battery's life from about a year to about two months.
 5. Leave the smoke chamber on. Keep glue, solder smoke and dust away from it.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+What is different from the hand wiring:
+
+- **No pin has to be cut.** The board leaves the radio board's D0 pin open, so its resistor and its button are gone. The radio board plugs into the board and **not** onto the XIAO.
+- A transistor and a bare 3 V buzzer replace the buzzer board. A press of the test button still sounds it without the program.
+- A MOSFET keeps a reversed battery away from the XIAO. Check the polarity with a meter all the same.
+- The smoke sensor stays on its bought board and gets a plug. By calculation, the battery lasts as long as before.
+
+### Ordering it
+
+Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, and in [`fabrication`](hardware/pcb/fabrication) the [files for the board maker](hardware/pcb/fabrication/smoke_monitor_gerbers.zip), the [parts list](hardware/pcb/fabrication/smoke_monitor_parts_list.csv), the placement file, the [schematic](hardware/pcb/fabrication/smoke_monitor_schematic.pdf) and an [assembly drawing](hardware/pcb/fabrication/smoke_monitor_assembly_drawing.pdf). Order 2 layers, 1.6 mm, with a lead-free finish. The small parts can be fitted by the maker or by hand. The sockets, the buzzer and the two radio boards are soldered by hand. We have not priced the board.
+
+Not confirmed, so measure first: the height of the radio board's sockets (8.5 mm assumed) and the buzzer's pins (7.6 mm apart). Compare the pins of the SS8550 transistor with its data sheet: 1 base, 2 emitter, 3 collector.
+
+| Plug | Goes to |
+|---|---|
+| `BATT`, JST PH, 2 pins | Spring half of the pack's contacts, + and − as marked |
+| `SENSOR`, JST XH, 4 pins | Sensor board: 3V to 3V3, G to GND, DA to SDA, CL to SCL |
+| `TEST`, JST XH, 2 pins | Test button, either way round |
+
+### Putting the board together
+
+1. Solder the small parts, then the sockets. The buzzer's plus goes to the hole marked + inside its circle.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on with these wires through the two inner holes marked + and −. Check that they touch nothing else. Solder the 14 pins and the two wires, and cut everything under the board to 2 mm or less.
+3. Solder two rows of 7 pins for the radio board.
+4. With a meter, check that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. Plug the radio board on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+6. Give it power by USB, without the battery, and load the program. **Do this before the board goes into the case**, because a wall is in front of the USB socket there.
+7. Unplug the USB cable and take the radio board off once more. Fasten the board with three **M2 × 5 mm** screws, one of them under the radio board. Longer ones come through the back of the case. Plug the radio board on again, the same way round.
+8. Check the polarity of the battery lead with a meter, and plug it in with no USB connected.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
@@ -171,8 +212,8 @@ Do this on the table. It tests the electronics, the program and the radio. It do
 1. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 2. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself.
 3. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover, and charge the pack until its light shows that it is full.
-4. Stick in the radio, and the buzzer so that it lies under its slots. Keep the antenna flat along the outer wall, away from the battery.
-5. Lead the sensor board's four wires through the opening in the dividing wall. Tape the board's short ends onto the two ledges, with the chamber facing you. Then **close the opening in the wall with foam or glue**, so that air from inside the case does not push the smoke away.
+4. With hand wiring, stick in the radio, and the buzzer so that it lies under its slots. With the [circuit board](#circuit-board), screw the board onto its three posts instead. Keep the antenna flat along the outer wall, away from the battery.
+5. Lay the sensor board's four wires through the notch at the top of the dividing wall. Tape the board's short ends onto the two ledges, with the chamber facing you. Then **close the notch with foam**, so that air from inside the case does not push the smoke away.
 6. Stick fine steel mesh, with holes of about 1 mm, behind the hood's slots if you can. It keeps insects out. Fit the button into the lid. Leave the lid off until the case is on the ceiling.
 
 ### Teaching it clean air
@@ -192,7 +233,7 @@ Smoke rises, so the ceiling is the place. Common advice for bought smoke alarms 
 - near the middle of the ceiling, at least 30 cm from walls and lamps;
 - not in the kitchen, the bathroom or the garage, and not close to a fan, an AC or a window.
 
-Four screws hold the case: two behind the pack, and two beside the sensor board. Fit it in this order:
+Four screws hold the case: two behind the pack, and two beside the sensor board. The boards go into the case first. Then fit it in this order:
 
 1. Screw the case to the ceiling with all four screws, with the lid still off. Hold a card over the sensor's chamber to keep the dust out. Drive the screws in fully, so that their heads cannot press on the battery.
 2. Have someone hold the lid while you put it on, because the button's wires join it to the case. Fasten it with its four countersunk screws.
@@ -289,7 +330,7 @@ It is meant as a starting point that a company can take further. A smoke alarm i
 - **Measure** the current, the battery's life, the loudness, the radio's range from a ceiling, and the hold of the pack, bar and ceiling screws after hundreds of changes, months of heat and a drop.
 - **Make it louder.** Alarms to EN 14604 are commonly specified at 85 dB(A) at 3 m. A small buzzer at 3.3 V will hardly reach that. It takes a piezo horn with its own driver.
 - **Make failure visible.** Add a light that blinks while it works, refuse to close without a pack, keep a small reserve so that it can chirp while the pack is out, and count down to a fixed end of life. Many bought alarms are replaced after ten years.
-- **Electronics and case:** one circuit board with the bare sensor chip, which should also remove much of the cost and of the standby current. A flame-retardant plastic such as UL 94 V-0, an insect screen, a bar that cannot be left open, encryption on the home link, and alarms that set each other off.
+- **Electronics and case:** the next step after the circuit board above is one board with its own certified radio module and the bare sensor chip, which should also remove much of the cost and of the standby current. A flame-retardant plastic such as UL 94 V-0, an insect screen, a bar that cannot be left open, encryption on the home link, and alarms that set each other off.
 - **Look into:** EN 14604 (smoke alarm devices) and UL 217 for home smoke alarms. For India, ask BIS and a test laboratory what applies now: IS 11360 is about smoke detectors for fire alarm systems, and IS 2189 about installing such systems. Also WPC equipment type approval for the radio, BIS registration for the cell (IS 16046 Part 2), UN 38.3 for shipping the cells, and the rules for battery and electronic waste. Rules change, so ask for the current list.
 
 ## In this repository
@@ -298,7 +339,7 @@ It is meant as a starting point that a company can take further. A smoke alarm i
 |---|---|
 | [`firmware/smoke_monitor`](firmware/smoke_monitor) | The program. `smoke_monitor.ino`, `smoke_sensor.h` and `smoke_watch.h` are about smoke. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model and its strength tests in `source` |
+| [`hardware`](hardware) | STL, 3MF and STEP files, the circuit board in `pcb`, and the source of the 3D model and its strength tests in `source` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

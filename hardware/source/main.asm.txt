@@ -24,12 +24,12 @@ assembly "Smoke monitor" {
   // Radio and buzzer boards stand beside the pack, the buzzer under its slots
   frame radio_at = place(origin: [-20.5 mm, 54 mm, 2.2 mm], z: [0, 0, 1])
   joint radio_in = fixed(radio_at, radio.foot)
-  frame buzzer_at = place(origin: [12 mm, 57.5 mm, 2.2 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame buzzer_at = place(origin: [8 mm, 57.5 mm, 2.2 mm], z: [0, 0, 1], x: [0, 1, 0])
   joint buzzer_in = fixed(buzzer_at, buzzer.foot)
   // The sensor's smoke chamber reaches into the vented hood
   joint sensor_in = fixed(case.sensor_seat, sensor.foot)
   // The bar turns toward the word SMOKE, away from the button and the hood
-  frame lock_at = place(origin: [6 mm, 45.8 mm, 23.6 mm], z: [0, 0, 1], x: [cos(turn), 0 - sin(turn), 0])
+  frame lock_at = place(origin: [case.lock_x, 45.8 mm, 23.6 mm], z: [0, 0, 1], x: [cos(turn), 0 - sin(turn), 0])
   joint lock_on = fixed(lock_at, lock.seat, same_way: true)
   joint button_in = fixed(lid.button_seat, button.seat)
 }

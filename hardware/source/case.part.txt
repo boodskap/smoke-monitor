@@ -84,9 +84,10 @@ part "Case" {
 
   // Post for the screw that the pack's lock turns on
   // why: it is joined to the wall beside the pack, because a post that stands alone splits between its layers
-  sketch lock_post_plan on electronics_bay.floor { post = rect(11 mm, 9.4 mm, center: [6 mm, 45.7 mm]) }
+  let lock_x = 10.6 mm
+  sketch lock_post_plan on electronics_bay.floor { post = rect(11 mm, 9.4 mm, center: [lock_x, 45.7 mm]) }
   lock_post = extrude(lock_post_plan, 19.6 mm)
-  lock_pilot = hole(lock_post.top, at: [[6 mm, 45.8 mm]], d: 2.6 mm, depth: 12 mm)
+  lock_pilot = hole(lock_post.top, at: [[lock_x, 45.8 mm]], d: 2.6 mm, depth: 12 mm)
 
   // Posts for the lid's screws
   let posts = [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]]
@@ -98,8 +99,8 @@ part "Case" {
   let sensor_y = 41.2 mm + room - 14.7 mm
   sketch divider_plan on electronics_bay.floor { divider = rect(79.2 mm, 1.4 mm, center: [0, sensor_y - 15.4 mm]) }
   divider = extrude(divider_plan, 19.4 mm)
-  // Way through for the sensor board's four wires. Fill it with foam or glue after wiring
-  sketch wires_plan on xz(-(sensor_y - 17 mm)) { way = rect(8 mm, 5 mm, center: [0, 4.5 mm]) }
+  // Notch at the top for the sensor board's four wires, open so that a plug can pass. Fill it with foam after wiring
+  sketch wires_plan on xz(-(sensor_y - 17 mm)) { way = rect(8 mm, 8 mm, center: [26 mm, 19.5 mm]) }
   wires_way = cut(wires_plan, depth: 4 mm)
   // Two ledges that the sensor board's short ends are taped onto. They miss its rows of pins
   param sensor_l = 57.2 mm in 50..58 mm "Sensor board length"
@@ -108,6 +109,12 @@ part "Case" {
     b = rect(4 mm, 17 mm, center: [sensor_l / 2 - 1.6 mm, sensor_y])
   }
   ledges = extrude(ledges_plan, 17 mm)
+
+  // Three posts for the circuit board, with M2 x 5 mm screws. Hand-wired units don't use them
+  let board_at = [[-35.8 mm, 57 mm], [28.6 mm, 55 mm], [-4.7 mm, 47.4 mm]]
+  sketch board_posts_plan on electronics_bay.floor { posts = repeat(circle(d: 5 mm), at: board_at) }
+  board_posts = extrude(board_posts_plan, 2.5 mm)
+  board_pilots = hole(board_posts.top, at: board_at, d: 1.6 mm, depth: 3.8 mm)
 
   frame sensor_seat = place(origin: [0, sensor_y, 20 mm], z: [0, 0, 1])
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
