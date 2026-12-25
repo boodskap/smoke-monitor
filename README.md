@@ -40,6 +40,14 @@ Behave as if there were a fire, also when you think that it is a false alarm:
 - **Wake everybody.** Its beeper is small, and we have not measured how loud it is. It does not set off other alarms in the house.
 - **Say how much smoke there is.** It only reports yes or no.
 
+## How it fits together
+
+![Cutaway of the smoke monitor under a ceiling: the sensor behind its vented hood, the buzzer and the radio in the middle, the battery pack at the other end](docs/images/cutaway.png)
+
+![Exploded view of the smoke monitor with every part named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified. The cutaway leaves out the test button, which would hide the radio.
+
 ## Parts and cost
 
 About **₹9,800** before delivery, and three quarters of that is the sensor board. The prices that are not marked "est." were on shops' pages in December 2026. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.

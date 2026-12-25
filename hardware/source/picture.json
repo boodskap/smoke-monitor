@@ -1,0 +1,152 @@
+{
+ "model": "model.json",
+ "out": "out",
+ "looks": {
+  "pack": "blue",
+  "cover": "blue",
+  "cell": "lipo",
+  "charger": "board",
+  "radio": "xiao_radio",
+  "buzzer": "black",
+  "sensor": "dark",
+  "button": "red"
+ },
+ "cutaway": {
+  "cut": [
+   "case",
+   "lid",
+   "pack",
+   "cover",
+   "ceiling"
+  ],
+  "plane": {
+   "axis": "x",
+   "at": 20,
+   "remove": "+"
+  },
+  "turn": {
+   "x": 180
+  },
+  "view": [
+   1,
+   -0.37,
+   -0.3
+  ],
+  "scene": [
+   {
+    "name": "ceiling",
+    "box": [
+     110,
+     150,
+     9
+    ],
+    "at": [
+     0,
+     48.6,
+     -4.55
+    ],
+    "look": "wall"
+   }
+  ],
+  "labels": {
+   "ceiling": [
+    "Ceiling",
+    "two screws behind the pack"
+   ],
+   "case": [
+    "Case",
+    "printed"
+   ],
+   "lid": [
+    "Vented hood",
+    "openings for the smoke"
+   ],
+   "sensor": [
+    "Smoke sensor",
+    "blue and infrared light"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "sends the alarm"
+   ],
+   "buzzer": [
+    "Buzzer",
+    "beeps by itself"
+   ],
+   "cell": [
+    "LiPo battery",
+    "in the snap-out pack"
+   ],
+   "pack": [
+    "Battery pack",
+    "snaps out to charge"
+   ]
+  },
+  "hide": [
+   "button"
+  ]
+ },
+ "exploded": {
+  "rows": [
+   "button",
+   "lid",
+   [
+    "sensor",
+    "radio",
+    "buzzer"
+   ],
+   "pack",
+   [
+    "charger",
+    "cell"
+   ],
+   "cover",
+   "case"
+  ],
+  "labels": {
+   "button": [
+    "Test button",
+    "PBS-110"
+   ],
+   "lid": [
+    "Lid with vented hood",
+    "printed"
+   ],
+   "sensor": [
+    "Smoke sensor board",
+    "Smoke 2 Click, ADPD188BI"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz",
+    "l"
+   ],
+   "buzzer": [
+    "Buzzer board",
+    "active, low level trigger",
+    "r"
+   ],
+   "pack": [
+    "Battery pack shell",
+    "printed, snaps out"
+   ],
+   "charger": [
+    "USB-C charger board",
+    "TP4056, protected"
+   ],
+   "cell": [
+    "LiPo battery",
+    "103450, 1800 mAh",
+    "r"
+   ],
+   "cover": [
+    "Battery pack cover",
+    "printed"
+   ],
+   "case": [
+    "Ceiling case",
+    "printed"
+   ]
+  }
+ }
+}
