@@ -3,12 +3,16 @@
 A box for the ceiling that beeps when its optical sensor sees smoke, and reports it by radio. You can print and build it yourself, to learn from or to develop further. It runs from a battery pack that snaps out and charges with an ordinary USB cable.
 
 > [!CAUTION]
-> **This is an uncertified proof of concept. It must not replace a certified smoke alarm.** Nobody has tested it with smoke, and nothing has been printed, wired or run on real boards yet. Do not rely on it to protect anybody. If you need a smoke alarm, buy a certified one.
+> **This is an uncertified proof of concept. It must not replace a certified smoke alarm.** Nobody has tested it with smoke. Do not rely on it to protect anybody. If you need a smoke alarm, buy a certified one.
 >
 > - **Never test it with real smoke or fire**, and that includes matches, incense, cigarettes and smoke spray. That belongs in a laboratory that is equipped for it. There is a [harmless check of the electronics](#checking-it-without-smoke) below.
 > - **Its alarm level is an estimate.** It can sound too late, or not at all.
-> - Have someone qualified check the design and the wiring before you use it.
 > - **Print all five parts from this version, and do not mix them with older ones.** The first case, lid, pack shell and pack cover were too weak in our simulation, and the pack could have fallen. In all files from before 25 December 2026, 17:30 UTC, the bar and the button also sit in other places.
+
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes.
+>
+> **This product works with mains power or safety. Have a qualified person check it before use, and don't rely on it as your only protection.**
 
 | Closed | Battery pack tipped out |
 |---|---|
