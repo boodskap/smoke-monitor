@@ -59,12 +59,14 @@ About **₹9,900** before delivery, and three quarters of that is the sensor boa
 | Seeed XIAO nRF52840 with Wio-SX1262 radio and antenna, sold as a kit ([Robocraze](https://robocraze.com/products/seeed-studio-xiao-nrf52840-module-wio-sx1262-kit-for-meshtastic)) | 1,519 |
 | Active buzzer board, 3.3 to 5 V, **"low level trigger"** ([Robocraze](https://robocraze.com/products/active-buzzer-module)) | 25 |
 | Push button PBS-110, normally open, 7 mm thread ([FlyRobo](https://www.flyrobo.in/pbs-110-push-button-switch-press-through-green)) | 29 |
-| LiPo cell 103450, 3.7 V 1800 mAh, with protection board ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 339 |
+| LiPo cell 103450, 3.7 V 1800 mAh, with protection board, at most 50.5 mm long over everything ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 339 |
 | TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)). Or our own [board with a temperature sensor](https://github.com/boodskap/lora-receiver/tree/main/hardware/battery-pack-pcb), which stops charging when the cell is too hot or cold. Nobody has made or tested that one yet | 18 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
 | Screws: 3 M2.5 × 8 mm pan head, 4 M2.5 × 8 mm countersunk, 1 M3 × 16 mm pan head | 35 (est.) |
 | About 95 g of PETG filament | 110 (est.) |
 | Wire, heat-shrink tube, foam mounting tape, foam, fine steel mesh, epoxy, 4 ceiling screws 4 × 40 mm with plugs that suit your ceiling. Heads at most 8 mm wide and 4 mm high | 180 (est.) |
+
+> **The battery cell's length:** ask the shop for it or measure it before you buy several: many are 51 to 54 mm and do not fit. Never press, bend or fold a cell to make it fit. If yours is longer, take type 103048 (48 x 30 x 10 mm, about 1500 mAh) or 103040 (40 x 30 x 10 mm, 1200 mAh), also with a protection board. The battery then lasts about a sixth or a third less.
 
 > [!NOTE]
 > **Check that the sensor board can be had before you buy the rest.** We could not confirm that an Indian shop has it in stock. Another board with the ADPD188BI can work too, if it brings out the sensor's I²C wires, powers its blue light and carries the maker's smoke chamber. It then needs its own place in the case and a new look at the alarm level. The usual MQ-2 gas sensors are no substitute. They need a heater, which would empty this battery in hours, and they react to gases rather than to smoke.
