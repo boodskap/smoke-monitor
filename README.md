@@ -16,6 +16,10 @@ A box for the ceiling that beeps when its optical sensor sees smoke, and reports
 
 The case is 85 × 101 × 24 mm, and 37 mm at the hood. A turning bar holds the battery pack in. The pictures show it lying on its back. On the ceiling, the hood points down.
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 ## If it sounds
 
 Behave as if there were a fire, also when you think that it is a false alarm:
@@ -144,9 +148,7 @@ Compare each step with the maker's page and schematic, because we have not had t
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#smoke-monitor).
 
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change.
 
